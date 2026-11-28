@@ -2,6 +2,7 @@
 (function () {
   var d = document, H = d.documentElement;
   var P = 'html:not(.zz_):not(#_#_):not(#_#_):not(#_#_):not(#_#_) ';
+  var PC = 'html.dvb-car:not(#_#_):not(#_#_):not(#_#_):not(#_#_) ';
   var page = H.getAttribute('data-wf-page') || '';
   var HOME = '6a5a6ffe44cec98545c404ca', CAR = '6a5a6ffe44cec98545c404d4';
   var css = [
@@ -53,13 +54,16 @@
     '~.drivven-footer-wrapper::after{margin:24px 0 0!}',
     '~.drivven-footer:has(.drivven-footer-wrapper) .drivven-footer-wrapper{padding-bottom:clamp(16px,2.4vw,32px)!}',
     '@media(max-width:767px){',
-    '~.drivven-footer:has(.drivven-footer-wrapper){padding:12px 12px 0!}',
+    '~.drivven-footer:has(.drivven-footer-wrapper){padding:0!}',
     '~.drivven-footer:has(.drivven-footer-wrapper) .drivven-footer-wrapper{width:100%!;padding:20px 18px 16px!;border-radius:24px!}',
-    '~.drivven-footer .dv-footer-intro{margin:0 0 12px!;font-size:20px!;line-height:1.2!}',
+    '~.drivven-footer .dv-footer-intro{display:none!}',
+    '~.drivven-footer .dvf-group:has(a[href="/vendre-ou-echanger-voiture"]):not(:has(a[href="/a-propos"])):not(.dvf-contact){display:none!}',
+    '~.drivven-footer .dvf-contact{display:grid!;grid-template-columns:1fr 1fr!;column-gap:16px!}',
+    '~.drivven-footer .dvf-contact .dvf-head{grid-column:1/-1!}',
     '~.drivven-footer .dvf-cols{gap:20px 16px!;padding-bottom:0!}',
     '~.drivven-footer .dvf-group{gap:4px!}',
     '~.drivven-footer .dvf-head{margin:0 0 2px!;font-size:13px!}',
-    '~.drivven-footer .dvf-group .footer-menu-link{display:flex!;align-items:center!;min-height:32px!;font-size:15px!;line-height:1.25!}',
+    '~.drivven-footer .dvf-group .footer-menu-link{display:flex!;align-items:center!;min-height:28px!;font-size:15px!;line-height:1.25!}',
     '~.drivven-footer .dvft-base{padding-top:16px!;gap:10px 16px!}',
     '~.drivven-footer .dvf-social .dv-footer-social-live{width:36px!;height:36px!;min-width:36px!;flex:0 0 36px!}',
     '~.drivven-footer-wrapper::after{margin:18px 0 0!}',
@@ -69,36 +73,36 @@
 
     /* car page: details after the photos on phones */
     '@media(max-width:860px){',
-    '~.dvb-car .dv-vsb-card{margin:0 12px!;padding:20px 16px 14px!;border-radius:24px 24px 0 0!}',
-    '~.dvb-car .car-info_wrapper{margin:0 12px!;padding:0 8px 8px!;border-radius:0 0 24px 24px!}',
-    '~.dvb-car .car-info{padding-top:12px!}',
-    '~.dvb-car .dvc-head{flex-wrap:nowrap!;justify-content:space-between!;align-items:baseline!;gap:12px!;margin:0 0 6px!}',
-    '~.dvb-car .dvc-head h1{font-size:24px!;line-height:1.15!;font-weight:500!}',
-    '~.dvb-car .dvc-km{flex:none!;font-size:15px!;color:#5a676b!;white-space:nowrap!}',
-    '~.dvb-car .dv-vsb-card :is(.dvc-sub,.dv-vsb-status,.dv-vsb-meta){display:none!}',
-    '~.dvb-car .dv-vsb-main{gap:8px!}',
-    '~.dvb-car .dv-vsb-card .dv-inventory-tax-note{display:none!}',
-    '~.dvb-car .dv-vsb-actions{display:grid!;grid-template-columns:1fr auto!;align-items:center!;gap:8px 12px!;justify-content:stretch!}',
-    '~.dvb-car .dv-vsb-actions a[href^="tel:"]{display:none!}',
-    '~.dvb-car .dv-vsb-price-pill{grid-column:1!;grid-row:1!;display:flex!;flex-direction:column!;align-items:flex-start!;gap:0!;padding:0!;background:none!;border-radius:0!}',
-    '~.dvb-car .dv-vsb-price-pill>*{color:#132023!}',
-    '~.dvb-car .dv-vsb-price-pill>:first-child{font-size:13px!;font-weight:400!;color:#5a676b!}',
-    '~.dvb-car .dv-vsb-price-pill>:last-child{font-size:32px!;line-height:1.1!;font-weight:600!;letter-spacing:-.02em!}',
-    '~.dvb-car .dv-vsb-actions>:not(.dv-vsb-price-pill):not(.dv-vsb-payment-pill):not([href^="tel:"]){grid-column:2!;grid-row:1!}',
-    '~.dvb-car .dv-vsb-payment-pill{grid-column:1/-1!;grid-row:2!;justify-self:start!;flex-direction:row!;align-items:baseline!;gap:6px!;padding:8px 14px!;border-radius:999px!;min-height:0!}',
-    '~.dvb-car .dv-vsb-payment-pill *{font-size:14px!;line-height:1.2!;font-weight:500!}',
-    '~.dvb-car .dvb-calc{display:flex!;align-items:center!;gap:14px!;min-height:64px!;margin:14px 0 0!;padding:10px 14px 10px 10px!;border-radius:20px!;background:#f2f5f6!;color:#132023!;font-size:17px!;font-weight:500!;text-decoration:none!}',
-    '~.dvb-car .dvb-calc>span:first-child{display:flex!;align-items:center!;justify-content:center!;flex:none!;width:44px!;height:44px!;border-radius:14px!;background:#132023!;color:#d4ff00!}',
-    '~.dvb-car .dvb-calc>span:nth-child(2){flex:1 1 auto!}',
-    '~.dvb-car .dvb-calc:focus-visible{outline:2px solid #132023!;outline-offset:2px!}',
-    '~.dvb-car .dvb-more{margin:12px 12px 0!;padding:20px 16px!;border-radius:24px!;background:#fff!}',
-    '~.dvb-car .dvb-more .dvc-sub{margin:0 0 12px!;font-size:16px!;line-height:1.5!;color:#132023!}',
-    '~.dvb-car .dvb-more .dvb-chips{display:flex!;flex-wrap:wrap!;gap:8px!}',
-    '~.dvb-car .dvb-more .dv-vsb-status{display:inline-flex!}',
-    '~.dvb-car .dvb-more .dv-inventory-tax-note{margin:12px 0 0!;text-align:left!;font-size:13px!}',
+    '¤.dv-vsb-card{margin:0 12px!;padding:20px 16px 14px!;border-radius:24px 24px 0 0!}',
+    '¤.car-info_wrapper{margin:0 12px!;padding:0 8px 8px!;border-radius:0 0 24px 24px!}',
+    '¤.car-info{padding-top:12px!}',
+    '¤.dvc-head{flex-wrap:nowrap!;justify-content:space-between!;align-items:baseline!;gap:12px!;margin:0 0 6px!}',
+    '¤.dvc-head h1{font-size:24px!;line-height:1.15!;font-weight:500!}',
+    '¤.dvc-km{flex:none!;font-size:15px!;color:#5a676b!;white-space:nowrap!}',
+    '¤.dv-vsb-card :is(.dvc-sub,.dv-vsb-status,.dv-vsb-meta){display:none!}',
+    '¤.dv-vsb-main{gap:8px!}',
+    '¤.dv-vsb-card .dv-inventory-tax-note{display:none!}',
+    '¤.dv-vsb-actions{display:grid!;grid-template-columns:1fr auto!;align-items:center!;gap:8px 12px!;justify-content:stretch!}',
+    '¤.dv-vsb-actions a[href^="tel:"]{display:none!}',
+    '¤.dv-vsb-price-pill{grid-column:1!;grid-row:1!;display:flex!;flex-direction:column!;align-items:flex-start!;gap:0!;padding:0!;background:none!;border-radius:0!}',
+    '¤.dv-vsb-price-pill>*{color:#132023!}',
+    '¤.dv-vsb-price-pill>:first-child{font-size:13px!;font-weight:400!;color:#5a676b!}',
+    '¤.dv-vsb-price-pill>:last-child{font-size:32px!;line-height:1.1!;font-weight:600!;letter-spacing:-.02em!}',
+    '¤.dv-vsb-actions>:not(.dv-vsb-price-pill):not(.dv-vsb-payment-pill):not([href^="tel:"]){grid-column:2!;grid-row:1!}',
+    '¤.dv-vsb-payment-pill{grid-column:1/-1!;grid-row:2!;justify-self:start!;flex-direction:row!;align-items:baseline!;gap:6px!;padding:8px 14px!;border-radius:999px!;min-height:0!}',
+    '¤.dv-vsb-payment-pill *{font-size:14px!;line-height:1.2!;font-weight:500!}',
+    '¤.dvb-calc{display:flex!;align-items:center!;gap:14px!;min-height:64px!;margin:14px 0 0!;padding:10px 14px 10px 10px!;border-radius:20px!;background:#f2f5f6!;color:#132023!;font-size:17px!;font-weight:500!;text-decoration:none!}',
+    '¤.dvb-calc>span:first-child{display:flex!;align-items:center!;justify-content:center!;flex:none!;width:44px!;height:44px!;border-radius:14px!;background:#132023!;color:#d4ff00!}',
+    '¤.dvb-calc>span:nth-child(2){flex:1 1 auto!}',
+    '¤.dvb-calc:focus-visible{outline:2px solid #132023!;outline-offset:2px!}',
+    '¤.dvb-more{margin:12px 12px 0!;padding:20px 16px!;border-radius:24px!;background:#fff!}',
+    '¤.dvb-more .dvc-sub{margin:0 0 12px!;font-size:16px!;line-height:1.5!;color:#132023!}',
+    '¤.dvb-more .dvb-chips{display:flex!;flex-wrap:wrap!;gap:8px!}',
+    '¤.dvb-more .dv-vsb-status{display:inline-flex!}',
+    '¤.dvb-more .dv-inventory-tax-note{margin:12px 0 0!;text-align:left!;font-size:13px!}',
     '}',
     '~.dvb-calc{display:none}',
-    '@media(max-width:860px){~.dvb-car .dvb-calc{display:flex!}}',
+    '@media(max-width:860px){¤.dvb-calc{display:flex!}}',
 
     /* home feature cards: full width on phones */
     '@media(max-width:767px){',
@@ -110,7 +114,7 @@
     '~.section-5 .card-why.light h2::before{content:none!}',
     '~.section-5 .card-why.light p{margin:0 auto!;max-width:34ch!;font-size:16px!;line-height:1.5!;text-align:center!}',
     '}'
-  ].join('').split('~').join(P).split('!').join('!important');
+  ].join('').split('~').join(P).split('¤').join(PC).split('!').join('!important');
   var st = d.createElement('style');
   st.id = 'dv-b2-css';
   st.textContent = css;
