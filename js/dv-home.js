@@ -527,6 +527,11 @@ try{/* drivven batch 3 (2026-11-28): car header cleanup, no "$ CA", no underline
     '~.dvb-lnk:hover .dvb-lnk-t,~.dvb-lnk:focus-visible .dvb-lnk-t{background-size:100% 100%!}',
     '~.dvb-lnk-d:hover .dvb-lnk-t{background-image:linear-gradient(rgba(212,255,0,.85),rgba(212,255,0,.85))!;color:#132023!}',
     '@media (prefers-reduced-motion:reduce){~.dvb-lnk-t{transition:none!}}',
+    /* Vendre: no VIN path */
+    '~#dv-sell-hero .dvh-novin{display:flex!;align-items:center!;justify-content:center!;width:100%!;min-height:52px!;margin:10px 0 0!;padding:0 20px!;border:1px solid #d9e0e2!;border-radius:999px!;background:#fff!;color:#132023!;font:inherit!;font-size:16px!;font-weight:500!;cursor:pointer!}',
+    '~#dv-sell-hero .dvh-novin:hover{background:#f2f5f6!}',
+    '~#dv-sell-hero .dvh-novin:focus-visible{outline:2px solid #132023!;outline-offset:3px!}',
+    '~#dv-sell-hero .dvh-veh[hidden]{display:none!}',
     /* car page header */
     '~.dv-inventory-tax-note.dvb-hide,~.dvc-km.dvb-hide,~.dvb-hide{display:none!}',
     '@media (min-width:861px){',
@@ -596,9 +601,53 @@ try{/* drivven batch 3 (2026-11-28): car header cleanup, no "$ CA", no underline
     });
   }
 
+
+  /* Vendre: let people continue without a VIN; the car description travels in the vin field */
+  function novin() {
+    var s = d.getElementById('dv-sell-hero');
+    if (!s || s.querySelector('.dvh-novin')) return;
+    var v = s.querySelector('#dvh-vin'), next = s.querySelector('.dvh-next'), st1 = s.querySelector('.dvh-step1'), st2 = s.querySelector('.dvh-step2'),
+      err = s.querySelector('.dvh-err'), ok = s.querySelector('.dvh-vin-ok'), ed = s.querySelector('[data-vin-edit]');
+    if (!v || !next || !st1 || !st2 || !ok || !ed) return;
+    var en = /^\/en(\/|$)/i.test(location.pathname), pre = en ? 'No VIN: ' : 'Sans NIV : ';
+    var line = ok.firstElementChild;
+    var nb = d.createElement('button');
+    nb.type = 'button'; nb.className = 'dvh-novin';
+    nb.textContent = en ? 'I don’t have my VIN' : 'Je n’ai pas mon NIV';
+    next.parentNode.insertBefore(nb, next.nextSibling);
+    var vl = d.createElement('label');
+    vl.className = 'dvh-field dvh-veh'; vl.hidden = true;
+    vl.innerHTML = '<span class="dvh-sr"></span><input class="dv-input" type="text" id="dvh-veh" autocomplete="off">';
+    var vi = vl.querySelector('input');
+    vl.firstChild.textContent = en ? 'Year, make and model' : 'Année, marque et modèle';
+    vi.placeholder = en ? 'Year, make and model (e.g. 2015 Honda Civic)' : 'Année, marque et modèle (ex. 2015 Honda Civic)';
+    ok.parentNode.insertBefore(vl, ok.nextSibling);
+    var lineHTML = line ? line.innerHTML : '', edText = ed.textContent, mode = 0;
+    function sync() { v.value = pre + (vi.value.trim() || '?'); }
+    function vinMode() {
+      if (!mode) return; mode = 0;
+      vl.hidden = true; vi.required = false; vi.value = '';
+      if (line) line.innerHTML = lineHTML;
+      ed.textContent = edText;
+    }
+    vi.addEventListener('input', sync);
+    nb.addEventListener('click', function () {
+      mode = 1;
+      if (err) err.hidden = true;
+      v.removeAttribute('aria-invalid');
+      vl.hidden = false; vi.required = true;
+      if (line) line.textContent = en ? 'No VIN for now' : 'Sans NIV pour l’instant';
+      ed.textContent = en ? 'Add VIN' : 'Ajouter le NIV';
+      sync(); st1.hidden = true; st2.hidden = false; vi.focus();
+    });
+    ed.addEventListener('click', function () { if (mode) { vinMode(); v.value = ''; } });
+    next.addEventListener('click', vinMode, true);
+  }
+
   function run() {
     try { prices(); } catch (e) {}
     try { carTop(); } catch (e) {}
+    try { novin(); } catch (e) {}
     try { links(); } catch (e) {}
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', run); else run();
