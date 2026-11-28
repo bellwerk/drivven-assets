@@ -73,6 +73,7 @@
 
     /* car page: details after the photos on phones */
     '@media(max-width:860px){',
+    '¤#dv-vehicle-summary-bar{width:100%!;max-width:none!;margin:0!}',
     '¤.dv-vsb-card{margin:0 12px!;padding:20px 16px 14px!;border-radius:24px 24px 0 0!}',
     '¤.car-info_wrapper{margin:0 12px!;padding:0 8px 8px!;border-radius:0 0 24px 24px!}',
     '¤.car-info{padding-top:12px!}',
