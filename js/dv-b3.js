@@ -26,10 +26,10 @@
   (d.head || H).appendChild(st);
 
   /* "9 000 $ CA" -> "9 000 $" */
-  var RX = /\s*\$\s*CA\b(?!D)/g;
+  var RX = /\s*\$\s*CA\b(?!D)/g, RT = /\$\s*CA\b(?!D)/;
   function prices(root) {
     var w = d.createTreeWalker(root || d.body, NodeFilter.SHOW_TEXT, null), n, list = [];
-    while ((n = w.nextNode())) if (n.nodeValue.indexOf('CA') > -1 && RX.test(n.nodeValue)) list.push(n);
+    while ((n = w.nextNode())) if (RT.test(n.nodeValue)) list.push(n);
     list.forEach(function (t) { RX.lastIndex = 0; t.nodeValue = t.nodeValue.replace(RX, ' $'); });
     RX.lastIndex = 0;
   }
