@@ -16,7 +16,7 @@
     '~#dv-sell-hero .dvh-novin{display:flex!;align-items:center!;justify-content:center!;width:100%!;min-height:52px!;margin:10px 0 0!;padding:0 20px!;border:1px solid #d9e0e2!;border-radius:999px!;background:#fff!;color:#132023!;font:inherit!;font-size:16px!;font-weight:500!;cursor:pointer!}',
     '~#dv-sell-hero .dvh-novin:hover{background:#f2f5f6!}',
     '~#dv-sell-hero .dvh-novin:focus-visible{outline:2px solid #132023!;outline-offset:3px!}',
-    '~#dv-sell-hero .dvh-veh[hidden]{display:none!}',
+    '~#dv-sell-hero .dvh-veh{display:block!;margin:0 0 10px!}','~#dv-sell-hero .dvh-veh[hidden]{display:none!}',
     /* car page header */
     '~.dv-inventory-tax-note.dvb-hide,~.dvc-km.dvb-hide,~.dvb-hide{display:none!}',
     '@media (min-width:861px){',
@@ -108,12 +108,13 @@
     vi.placeholder = en ? 'Year, make and model (e.g. 2015 Honda Civic)' : 'Année, marque et modèle (ex. 2015 Honda Civic)';
     ok.parentNode.insertBefore(vl, ok.nextSibling);
     var lineHTML = line ? line.innerHTML : '', edText = ed.textContent, mode = 0;
+    function setEd(t) { var sp = ed.querySelector('.dvb-lnk-t'); (sp || ed).textContent = t; }
     function sync() { v.value = pre + (vi.value.trim() || '?'); }
     function vinMode() {
       if (!mode) return; mode = 0;
       vl.hidden = true; vi.required = false; vi.value = '';
       if (line) line.innerHTML = lineHTML;
-      ed.textContent = edText;
+      setEd(edText);
     }
     vi.addEventListener('input', sync);
     nb.addEventListener('click', function () {
@@ -122,7 +123,7 @@
       v.removeAttribute('aria-invalid');
       vl.hidden = false; vi.required = true;
       if (line) line.textContent = en ? 'No VIN for now' : 'Sans NIV pour l’instant';
-      ed.textContent = en ? 'Add VIN' : 'Ajouter le NIV';
+      setEd(en ? 'Add VIN' : 'Ajouter le NIV');
       sync(); st1.hidden = true; st2.hidden = false; vi.focus();
     });
     ed.addEventListener('click', function () { if (mode) { vinMode(); v.value = ''; } });
