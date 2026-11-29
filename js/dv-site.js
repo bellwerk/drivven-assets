@@ -439,6 +439,15 @@ try{/* drivven batch 3 (2026-11-28): car header cleanup, no "$ CA", no underline
     '~#dv-sell-hero .dvh-novin:hover{background:#f2f5f6!}',
     '~#dv-sell-hero .dvh-novin:focus-visible{outline:2px solid #132023!;outline-offset:3px!}',
     '~#dv-sell-hero .dvh-veh{display:block!;margin:0 0 10px!}','~#dv-sell-hero .dvh-veh[hidden]{display:none!}',
+    /* mobile sticky CTA: icon buttons for call and WhatsApp */
+    '~.dv-mobile-sticky-cta.dvb-cta{display:flex!;align-items:center!;gap:8px!;padding:6px!;border-radius:999px!;background:rgba(255,255,255,.94)!;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)!;box-shadow:0 8px 28px rgba(19,32,35,.16)!;border:1px solid rgba(19,32,35,.06)!}',
+    '~.dv-mobile-sticky-cta.dvb-cta>a{margin:0!;box-sizing:border-box!;height:52px!;min-height:52px!;border-radius:999px!;display:flex!;align-items:center!;justify-content:center!;text-decoration:none!}',
+    '~.dv-mobile-sticky-cta.dvb-cta>a.dvb-ico{flex:0 0 52px!;width:52px!;min-width:52px!;padding:0!;background:#eef2f3!;color:#132023!;font-size:0!}',
+    '~.dv-mobile-sticky-cta.dvb-cta>a.dvb-ico svg{width:22px!;height:22px!;display:block!}',
+    '~.dv-mobile-sticky-cta.dvb-cta>a.dvb-ico:active{background:#dfe6e8!}',
+    '~.dv-mobile-sticky-cta.dvb-cta>a.dv-mobile-sticky-main{flex:1 1 auto!;width:auto!;padding:0 18px!;background:#132023!;color:#fff!;font-size:17px!;font-weight:600!;white-space:nowrap!}',
+    '~.dv-mobile-sticky-cta.dvb-cta>a:focus-visible{outline:2px solid #132023!;outline-offset:2px!}',
+    '~.dvb-sr{position:absolute!;width:1px!;height:1px!;overflow:hidden!;clip:rect(0,0,0,0)!;white-space:nowrap!}',
     /* car page header */
     '~.dv-inventory-tax-note.dvb-hide,~.dvc-km.dvb-hide,~.dvb-hide{display:none!}',
     '@media (min-width:861px){',
@@ -552,10 +561,35 @@ try{/* drivven batch 3 (2026-11-28): car header cleanup, no "$ CA", no underline
     next.addEventListener('click', vinMode, true);
   }
 
+
+  /* mobile sticky bar: call and WhatsApp become round icon buttons beside the main action */
+  function stickyCta() {
+    [].slice.call(d.querySelectorAll('.dv-mobile-sticky-cta')).forEach(function (bar) {
+      if (bar.classList.contains('dvb-cta')) return;
+      var ico = {
+        tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+        wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'
+      };
+      var done = 0;
+      [].slice.call(bar.children).forEach(function (a) {
+        if (a.tagName !== 'A' || a.classList.contains('dv-mobile-sticky-main')) return;
+        var h = a.getAttribute('href') || '', k = /^tel:/.test(h) ? 'tel' : /wa\.me|whatsapp/i.test(h) ? 'wa' : '';
+        if (!k) return;
+        var label = a.textContent.trim() || (k === 'tel' ? 'Appeler' : 'WhatsApp');
+        a.setAttribute('aria-label', k === 'tel' ? label + ' 819 300-0777' : label);
+        a.innerHTML = ico[k] + '<span class="dvb-sr">' + label + '</span>';
+        a.classList.add('dvb-ico');
+        done++;
+      });
+      if (done) bar.classList.add('dvb-cta');
+    });
+  }
+
   function run() {
     try { prices(); } catch (e) {}
     try { carTop(); } catch (e) {}
     try { novin(); } catch (e) {}
+    try { stickyCta(); } catch (e) {}
     try { links(); } catch (e) {}
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', run); else run();
