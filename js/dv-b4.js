@@ -34,7 +34,7 @@
     /* duplicate breadcrumb inside content heroes (the header already has one) */
     '~.dv-content-breadcrumb.dvb-dup{display:none!}',
     /* guide pages: photo credit as a quiet caption, related cards use the new photos */
-    '~.dvgi h1,~.dvgi .card h2,~.dvgi .feat h2{color:#132023!}',
+    '~.dvgi h1,~.dvgi .card h2,~.dvgi .feat h2,~.dvgi .feat p{color:#132023!}',
     '~.dvb-credit{margin:10px 4px 0!;font-size:13px!;line-height:1.4!;color:#5a676b!}',
     '~.dvb-credit a{color:inherit!}',
     '~.dvg-related-item img.dvg-cover{aspect-ratio:16/10!;object-fit:cover!;background:#e5e8f2!}',

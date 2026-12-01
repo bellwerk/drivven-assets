@@ -625,7 +625,7 @@ try{/* drivven batch 4 (2026-12-01): desktop layout system. One page column (144
     '~.car-slideshow_container[data-dvb-n="0"] .car-pics_slider-wrap{display:none!}',
     '~.car-slideshow_container[data-dvb-n="0"] .car-single-pic_lightbox img{object-fit:cover!}',
     '~.car-slideshow_container:is([data-dvb-n="1"],[data-dvb-n="2"],[data-dvb-n="3"]){grid-template-columns:1fr 1fr!}',
-    '~.car-slideshow_container:is([data-dvb-n="1"],[data-dvb-n="2"],[data-dvb-n="3"]) .swiper-wrapper{display:grid!;grid-auto-flow:row!;grid-template-columns:1fr!;grid-auto-rows:1fr!;width:100%!;height:100%!;gap:2px!;transform:none!}',
+    '~.car-slideshow_container:is([data-dvb-n="1"],[data-dvb-n="2"],[data-dvb-n="3"]) .swiper-wrapper{display:grid!;grid-auto-flow:row!;grid-template-columns:1fr!;grid-template-rows:none!;grid-auto-rows:1fr!;width:100%!;height:100%!;gap:2px!;transform:none!}',
     '~.car-slideshow_container[data-dvb-n="3"] .swiper-wrapper{grid-template-columns:1fr 1fr!}',
     '~.car-slideshow_container[data-dvb-n="3"] .swiper-wrapper>.car-image_slide:first-child{grid-column:1 / -1!}',
     '~.car-slideshow_container:is([data-dvb-n="1"],[data-dvb-n="2"],[data-dvb-n="3"]) :is(.car-pics_slider-wrap,.car-image_slider){height:100%!}',
@@ -633,6 +633,7 @@ try{/* drivven batch 4 (2026-12-01): desktop layout system. One page column (144
     '~.car-slideshow_container:is([data-dvb-n="1"],[data-dvb-n="2"],[data-dvb-n="3"]) .car-image_slide :is(a,img,.car-image_lightbox-thumbnail){width:100%!;height:100%!;object-fit:cover!}',
     '~.car-slideshow_container:is([data-dvb-n="1"],[data-dvb-n="2"],[data-dvb-n="3"]) :is(.swiper-button-prev,.swiper-button-next,[class*="slider-arrow"],[class*="slider_arrow"]){display:none!}',
     '~#dv-la2-title{max-width:16ch!}',
+    '~.dv-vsb-title-wrap>.dvc-sub{flex:0 0 100%!;max-width:68ch!}',
     '~.dvb-wrap :is(.waves---main-container,.cta-sec-grid-cont){max-width:none!;width:auto!;margin-left:30px!;margin-right:30px!}',
     '~.dv-content-page .dv-content-hero{width:auto!;max-width:none!;margin-left:30px!;margin-right:30px!}',
     '~.dv-content-page .dv-content-stat{justify-self:center!;width:100%!;max-width:760px!;margin-left:auto!;margin-right:auto!;box-sizing:border-box!}',
@@ -640,6 +641,7 @@ try{/* drivven batch 4 (2026-12-01): desktop layout system. One page column (144
     /* duplicate breadcrumb inside content heroes (the header already has one) */
     '~.dv-content-breadcrumb.dvb-dup{display:none!}',
     /* guide pages: photo credit as a quiet caption, related cards use the new photos */
+    '~.dvgi h1,~.dvgi .card h2,~.dvgi .feat h2,~.dvgi .feat p{color:#132023!}',
     '~.dvb-credit{margin:10px 4px 0!;font-size:13px!;line-height:1.4!;color:#5a676b!}',
     '~.dvb-credit a{color:inherit!}',
     '~.dvg-related-item img.dvg-cover{aspect-ratio:16/10!;object-fit:cover!;background:#e5e8f2!}',
