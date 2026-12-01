@@ -638,7 +638,10 @@ try{/* drivven batch 4 (2026-12-01): desktop layout system. One page column (144
     '~.car-slideshow_container:is([data-dvb-n="1"],[data-dvb-n="2"],[data-dvb-n="3"]) :is(.swiper-button-prev,.swiper-button-next,[class*="slider-arrow"],[class*="slider_arrow"]){display:none!}',
     '~#dv-la2-title{max-width:16ch!}',
     '~.dv-vsb-title-wrap>.dvc-sub{flex:0 0 100%!;max-width:68ch!}',
-    '~.dvb-wrap :is(.waves---main-container,.cta-sec-grid-cont){max-width:none!;width:auto!;margin-left:30px!;margin-right:30px!}',
+    '~.dvb-wrap.dvb-wrap-card{max-width:1440px!}',
+    '~.drivven-footer-wrapper{max-width:1440px!;margin-left:auto!;margin-right:auto!;box-sizing:border-box!}',
+    '~#dv-vehicle-summary-bar .dv-vsb-card{box-sizing:border-box!;width:auto!;max-width:none!;margin-left:30px!;margin-right:30px!}',
+    '~.dv-vsb-card .dv-vsb-main{width:100%!;max-width:100%!;box-sizing:border-box!;grid-template-columns:minmax(0,1fr) auto!}',
     '~.dv-content-page .dv-content-hero{width:auto!;max-width:none!;margin-left:30px!;margin-right:30px!}',
     '~.dv-content-page .dv-content-stat{justify-self:center!;width:100%!;max-width:760px!;margin-left:auto!;margin-right:auto!;box-sizing:border-box!}',
     '}',
@@ -667,6 +670,8 @@ try{/* drivven batch 4 (2026-12-01): desktop layout system. One page column (144
       if (cs.position === 'fixed' || cs.position === 'absolute' || cs.display === 'none') return;
       if (c.matches('.w-webflow-badge,.w-lightbox-backdrop,.dvb-backdrop,[id^="drivven-menu"]')) return;
       c.classList.add('dvb-wrap');
+      var bg = cs.backgroundImage !== 'none' || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== getComputedStyle(d.body).backgroundColor);
+      if (bg && parseFloat(cs.borderTopLeftRadius) > 0) c.classList.add('dvb-wrap-card');
     });
   }
   function gallery() {
