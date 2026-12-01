@@ -560,7 +560,11 @@ try{/* drivven batch 3 (2026-11-28): car header cleanup, no "$ CA", no underline
   function prices(root) {
     var w = d.createTreeWalker(root || d.body, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = w.nextNode())) if (RT.test(n.nodeValue)) list.push(n);
-    list.forEach(function (t) { RX.lastIndex = 0; t.nodeValue = t.nodeValue.replace(RX, ' $'); });
+    list.forEach(function (t) {
+      var pv = t.previousSibling, glue = '\u00a0$';
+      try { if (pv && pv.nodeType === 1 && /^\s/.test(t.nodeValue) && /["'] ["']/.test(getComputedStyle(pv, '::after').content)) glue = '$'; } catch (e) {}
+      RX.lastIndex = 0; t.nodeValue = t.nodeValue.replace(RX, glue);
+    });
     RX.lastIndex = 0;
   }
 
