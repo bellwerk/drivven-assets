@@ -41,6 +41,12 @@
     '~.dvb-credit{margin:10px 4px 0!;font-size:13px!;line-height:1.4!;color:#5a676b!}',
     '~.dvb-credit a{color:inherit!}',
     '~.dvg-related-item img.dvg-cover{aspect-ratio:16/10!;object-fit:cover!;background:#e5e8f2!}',
+    /* whole related card is the link: the title link stretches over the card */
+    '~.dvg-related-item{position:relative!;cursor:pointer}',
+    '~.dvg-related-item h3 a::after{content:""!;position:absolute!;inset:0!;z-index:2!;border-radius:inherit}',
+    '~.dvg-related-item h3 a:focus-visible{outline:none!}',
+    '~.dvg-related-item:has(a:focus-visible){outline:2px solid #132023!;outline-offset:3px}',
+    '@media (hover:hover) and (prefers-reduced-motion:no-preference){~.dvg-related-item{transition:transform .2s ease,box-shadow .2s ease}~.dvg-related-item:hover{transform:translateY(-3px)!;box-shadow:0 12px 28px rgba(19,32,35,.10)!}}',
   ].join('').split('~').join(P).split('!').join('!important');
   var st = d.createElement('style');
   st.id = 'dv-b4-css';
