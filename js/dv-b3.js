@@ -18,13 +18,14 @@
     '~#dv-sell-hero .dvh-novin:focus-visible{outline:2px solid #132023!;outline-offset:3px!}',
     '~#dv-sell-hero .dvh-veh{display:block!;margin:0 0 10px!}','~#dv-sell-hero .dvh-veh[hidden]{display:none!}',
     /* mobile sticky CTA: icon buttons for call and WhatsApp */
-    '~.dv-mobile-sticky-cta.dvb-cta{display:flex!;align-items:center!;gap:8px!;padding:6px!;border-radius:999px!;background:rgba(255,255,255,.94)!;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)!;box-shadow:0 8px 28px rgba(19,32,35,.16)!;border:1px solid rgba(19,32,35,.06)!}',
+    '@media (max-width:766px){~.dv-mobile-sticky-cta.dvb-cta{display:flex!;align-items:center!;gap:8px!;padding:6px!;border-radius:999px!;background:rgba(255,255,255,.94)!;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)!;box-shadow:0 8px 28px rgba(19,32,35,.16)!;border:1px solid rgba(19,32,35,.06)!}',
     '~.dv-mobile-sticky-cta.dvb-cta>a{margin:0!;box-sizing:border-box!;height:52px!;min-height:52px!;border-radius:999px!;display:flex!;align-items:center!;justify-content:center!;text-decoration:none!}',
     '~.dv-mobile-sticky-cta.dvb-cta>a.dvb-ico{flex:0 0 52px!;width:52px!;min-width:52px!;padding:0!;background:#eef2f3!;color:#132023!;font-size:0!}',
     '~.dv-mobile-sticky-cta.dvb-cta>a.dvb-ico svg{width:22px!;height:22px!;display:block!}',
     '~.dv-mobile-sticky-cta.dvb-cta>a.dvb-ico:active{background:#dfe6e8!}',
     '~.dv-mobile-sticky-cta.dvb-cta>a.dv-mobile-sticky-main{flex:1 1 auto!;width:auto!;padding:0 18px!;background:#132023!;color:#fff!;font-size:17px!;font-weight:600!;white-space:nowrap!}',
     '~.dv-mobile-sticky-cta.dvb-cta>a:focus-visible{outline:2px solid #132023!;outline-offset:2px!}',
+    '}',
     '~.dvb-sr{position:absolute!;width:1px!;height:1px!;overflow:hidden!;clip:rect(0,0,0,0)!;white-space:nowrap!}',
     /* car page header */
     '~.dv-inventory-tax-note.dvb-hide,~.dvc-km.dvb-hide,~.dvb-hide{display:none!}',
