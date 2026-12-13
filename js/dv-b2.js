@@ -132,13 +132,15 @@
   function banner() {
     var a = d.querySelector('#dv-referral-banner .dv-referral-banner__link');
     if (!a || a.querySelector('.dvb-long')) return;
-    var t = a.textContent.replace(/\s+/g, ' ').trim();
+    /* first run keeps the French text; a later run (after another script flattened the link) reuses it */
+    var t = a._dvb || a.textContent.replace(/\s+/g, ' ').trim().replace(/\s*(Voir les modalit|See the terms|Ver las condiciones).*$/i, '');
     if (!t) return;
-    a.setAttribute('aria-label', t);
+    if (!a._dvb) a.setAttribute('aria-label', t);
+    a._dvb = t;
     a.innerHTML = '';
     var l = d.createElement('span'); l.className = 'dvb-long'; l.textContent = t;
     var s = d.createElement('span'); s.className = 'dvb-short'; s.setAttribute('aria-hidden', 'true');
-    s.textContent = /jusqu/i.test(t) ? 'Recommandez drivven : jusqu’à 250 $' : t;
+    s.textContent = /jusqu/i.test(t) ? 'Recommandez drivven : jusqu’à 250 $' : /up to/i.test(t) ? 'Refer drivven: up to $250' : /hasta/i.test(t) ? 'Recomiende drivven: hasta 250 $' : t;
     a.appendChild(l); a.appendChild(s);
   }
 
@@ -238,7 +240,7 @@
   }
 
   function run() {
-    try { banner(); } catch (e) {}
+    try { banner(); setTimeout(banner, 0); } catch (e) {}
     try { drawer(); } catch (e) {}
     try { car(); } catch (e) {}
   }
